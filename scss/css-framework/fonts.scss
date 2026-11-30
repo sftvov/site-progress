@@ -58,6 +58,15 @@
   @include x1tas;
 }
 
+@mixin x3tas {
+  @media (max-width: $md3+px) {
+    text-align: start;
+  }
+}
+.x3tas {
+  @include x3tas;
+}
+
 @mixin x4tas {
   @media (max-width: $md4+px) {
     text-align: start;
@@ -72,6 +81,15 @@
 }
 .tae {
   @include tae;
+}
+
+@mixin x4tae {
+  @media (max-width: $md4+px) {
+    text-align: end;
+  }
+}
+.x4tae {
+  @include x4tae;
 }
 
 @mixin vat {
@@ -130,28 +148,62 @@
   @include hyp;
 }
 
-@mixin t1 {
+
+%t1base {
   font-family: 'RobotoCondensed';
+  @include ttu;
+}
+
+@mixin t1L {
   $fs: 24;
   font-size: math.div($fs, $fz) + em;
   $lh: 30;
   line-height: round-to(math.div($lh, $fs), 3);
-  @include ttu;
+}
+@mixin t1M {
+  $fs: 20;
+  font-size: math.div($fs, $fz) + em;
+  $lh: 24;
+  line-height: round-to(math.div($lh, $fs), 3);
+}
+@mixin t1S {
+  $fs: 16;
+  font-size: math.div($fs, $fz) + em;
+  $lh: 20;
+  line-height: round-to(math.div($lh, $fs), 3);
+}
+
+@mixin t1 {
+  @extend %t1base;
+  @include t1L;
   @media (max-width: $md2+px) {
-    $fs: 20;
-    font-size: math.div($fs, $fz) + em;
-    $lh: 24;
-    line-height: round-to(math.div($lh, $fs), 3);
+    @include t1M;
   }
   @media (max-width: $md4+px) {
-    $fs: 16;
-    font-size: math.div($fs, $fz) + em;
-    $lh: 20;
-    line-height: round-to(math.div($lh, $fs), 3);
+    @include t1S;
   }
 }
+
 .t1 {
+  @extend %t1base;
   @include t1;
+}
+
+.t1m {
+  @extend %t1base;
+  @include t1M;
+}
+
+.t1s {
+  @extend %t1base;
+  @include t1S;
+}
+
+.x2t1s {
+  @extend %t1base;
+  @media (max-width: $md2+px) {
+    @include t1S;
+  }
 }
 
 @mixin t1d {

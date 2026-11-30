@@ -1,0 +1,76 @@
+.prezident {
+
+    &__grid {
+        display: grid;
+        grid-template-columns: var(--3columns) 1fr;
+        grid-template-areas:
+          "photo content"
+          "sign-1 add-1"
+          "sign-2 add-2";
+        gap: $S var(--gutter);
+        @media (max-width: $md1+px) {
+          grid-template-columns: var(--4columns) 1fr;          
+        }
+        @media (max-width: $md2+px) {          
+          grid-template-columns: var(--3columns) 1fr;
+          grid-template-rows: auto auto 1fr;
+          grid-template-areas:
+            "photo content"
+            "sign-1 content"
+            "sign-2 content"
+            "add-1 add-1"
+            "add-2 add-2";
+        }
+        @media (max-width: $md3+px) {
+          align-items: end;
+          grid-template-rows: 1fr auto;
+          grid-template-columns: var(--2columns) 1fr;
+          grid-template-areas:
+            "photo sign-1"
+            "photo sign-2"
+            "content content"
+            "add-1 add-1"
+            "add-2 add-2";
+        }
+        @media (max-width: $md4+px) {
+          grid-template-columns: 1fr;         
+          grid-template-areas:
+            "photo"
+            "sign"
+            "content"
+            "add-1"
+            "add-2";
+        }
+    }
+
+    &__photo {
+        grid-area: photo;
+    }
+
+    &__sign {
+        grid-area: sign;
+    }
+
+    &__sign-1 {
+        grid-area: sign-1;
+    }
+    
+    &__sign-2 {
+        grid-area: sign-2;
+    }
+
+    &__content {
+        grid-area: content;
+        @media (max-width: $md3+px) {
+            @include m5;
+        }
+    }
+
+    &__add-1 {
+        grid-area: add-1;
+    }
+    
+    &__add-2 {
+        grid-area: add-2;
+    }
+}
